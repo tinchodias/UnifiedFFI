@@ -385,7 +385,8 @@ FFIStructure class >> resetAllStructuresIfPlatformChanged [
 { #category : 'class management' }
 FFIStructure class >> resetCompiledSpec [
 
-	compiledSpec := nil
+	compiledSpec := nil.
+	externalStructureAlignment := nil
 ]
 
 { #category : 'class management' }

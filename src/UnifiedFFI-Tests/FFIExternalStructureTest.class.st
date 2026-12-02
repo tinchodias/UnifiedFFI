@@ -204,6 +204,30 @@ FFIExternalStructureTest >> testNestedStructureWithArray [
 ]
 
 { #category : 'tests' }
+FFIExternalStructureTest >> testResetCompiledSpecClearsAlignment [
+
+	| structClass |
+	structClass := FFIStructure classInstaller make: [ :builder |
+		builder
+			superclass: FFIStructure;
+			name: ('FFITestResetAlignment_', UUID new asString36) asSymbol;
+			package: self class package name;
+			tag: 'Test-Data' ].
+	[
+		structClass class
+			compile: 'fieldsDesc ^ #(double value)'
+			classified: #'field definition'.
+		self assert: structClass structureAlignment equals: FFIFloat64 externalTypeAlignment.
+
+		structClass class
+			compile: 'fieldsDesc ^ #(uint8 value)'
+			classified: #'field definition'.
+		structClass resetCompiledSpec.
+		self assert: structClass structureAlignment equals: 1 ]
+			ensure: [ structClass removeFromSystem ]
+]
+
+{ #category : 'tests' }
 FFIExternalStructureTest >> testStructAccess [
 	| struct |
 	struct := FFITestStructure new.
