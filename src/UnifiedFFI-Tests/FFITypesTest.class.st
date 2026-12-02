@@ -105,6 +105,54 @@ FFITypesTest >> signed8ByteNumbers [
 ]
 
 { #category : 'tests' }
+FFITypesTest >> testExternalTypeEqualityAndHash [
+
+	| uint32Value uint32Pointer uint32DoublePointer structValue structPointer enumValue constA constB arrayTypeA arrayTypeB arrayTypeDifferentSize arrayTypeDifferentElement |
+	uint32Value := FFIUInt32 new.
+	uint32Pointer := FFIUInt32 new pointerArity: 1.
+	uint32DoublePointer := FFIUInt32 new pointerArity: 2.
+	self assert: uint32Value equals: FFIUInt32 new.
+	self assert: uint32Value hash equals: FFIUInt32 new hash.
+	self deny: uint32Value = FFIInt32 new.
+	self deny: uint32Value = uint32Pointer.
+	self deny: uint32Pointer = uint32DoublePointer.
+
+	structValue := FFIExternalStructureType objectClass: FFITestStructure.
+	structPointer := (FFIExternalStructureType objectClass: FFITestStructure) pointerArity: 1.
+	self assert: structValue equals: (FFIExternalStructureType objectClass: FFITestStructure).
+	self assert: structValue hash equals: (FFIExternalStructureType objectClass: FFITestStructure) hash.
+	self deny: structValue = structPointer.
+	self deny: structValue = (FFIExternalStructureType objectClass: FFITestUnion).
+
+	enumValue := FFIExternalEnumerationType objectClass: FFITestEnumeration.
+	self assert: enumValue equals: (FFIExternalEnumerationType objectClass: FFITestEnumeration).
+	self assert: enumValue hash equals: (FFIExternalEnumerationType objectClass: FFITestEnumeration) hash.
+	self deny: enumValue = ((FFIExternalEnumerationType objectClass: FFITestEnumeration) pointerArity: 1).
+
+	self
+		assert: (FFIExternalReferenceType objectClass: FFIExternalObjectForTest)
+		equals: (FFIExternalReferenceType objectClass: FFIExternalObjectForTest).
+	self deny:
+		(FFIExternalReferenceType objectClass: FFIExternalObjectForTest)
+			= ((FFIExternalReferenceType objectClass: FFIExternalObjectForTest) pointerArity: 1).
+
+	arrayTypeA := (FFIArray newAnonymousSubclass type: FFIUInt8 new size: 4) asExternalTypeOn: FFICallout new.
+	arrayTypeB := (FFIArray newAnonymousSubclass type: FFIUInt8 new size: 4) asExternalTypeOn: FFICallout new.
+	arrayTypeDifferentSize := (FFIArray newAnonymousSubclass type: FFIUInt8 new size: 8) asExternalTypeOn: FFICallout new.
+	arrayTypeDifferentElement := (FFIArray newAnonymousSubclass type: FFIInt8 new size: 4) asExternalTypeOn: FFICallout new.
+	self assert: arrayTypeA equals: arrayTypeB.
+	self assert: arrayTypeA hash equals: arrayTypeB hash.
+	self deny: arrayTypeA = arrayTypeDifferentSize.
+	self deny: arrayTypeA = arrayTypeDifferentElement.
+
+	constA := FFIConst value: 42 type: FFIInt32 new.
+	constB := FFIConst value: 42 type: FFIInt32 new.
+	self assert: constA equals: constB.
+	self assert: constA hash equals: constB hash.
+	self deny: constA = (FFIConst value: 43 type: FFIInt32 new)
+]
+
+{ #category : 'tests' }
 FFITypesTest >> testSigned1ByteIntegers [
 	self signed1ByteNumbers do: [ :int |
 		|ref|

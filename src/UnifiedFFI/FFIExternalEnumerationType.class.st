@@ -29,6 +29,13 @@ FFIExternalEnumerationType class >> objectClass: aClass representationType: anIn
 		representationType: anIntegerType
 ]
 
+{ #category : 'comparing' }
+FFIExternalEnumerationType >> = anExternalEnumerationType [
+
+	^ super = anExternalEnumerationType
+		and: [ self representationType = anExternalEnumerationType representationType ]
+]
+
 { #category : 'private' }
 FFIExternalEnumerationType >> basicHandle: aHandle at: index [
 	^ self objectClass fromInteger: (aHandle
@@ -80,6 +87,12 @@ FFIExternalEnumerationType >> externalTypeAlignment [
 { #category : 'accessing' }
 FFIExternalEnumerationType >> externalTypeSize [
 	^ self representationType externalTypeSize
+]
+
+{ #category : 'comparing' }
+FFIExternalEnumerationType >> hash [
+
+	^ super hash bitXor: self representationType hash
 ]
 
 { #category : 'accessing' }

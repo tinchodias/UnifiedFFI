@@ -9,6 +9,21 @@ Class {
 	#tag : 'Types'
 }
 
+{ #category : 'comparing' }
+FFITypeArrayType >> = anObject [
+
+	(self species == anObject species
+		and: [ pointerArity = anObject pointerArity ]) ifFalse: [ ^ false ].
+	(objectClass isNotNil
+		and: [ anObject objectClass isNotNil
+		and: [ objectClass isAnonymous
+		and: [ anObject objectClass isAnonymous ] ] ])
+			ifTrue: [
+				^ objectClass type = anObject objectClass type
+					and: [ objectClass numberOfElements = anObject objectClass numberOfElements ] ].
+	^ objectClass = anObject objectClass
+]
+
 { #category : 'private' }
 FFITypeArrayType >> annonymousClassCreator [
 	^ String streamContents: [ :stream |
@@ -37,6 +52,16 @@ FFITypeArrayType >> externalTypeAlignment [
 { #category : 'private' }
 FFITypeArrayType >> externalTypeSize [
 	^ self objectClass type typeSize * self objectClass numberOfElements
+]
+
+{ #category : 'comparing' }
+FFITypeArrayType >> hash [
+
+	| baseHash |
+	baseHash := self species hash bitXor: pointerArity hash.
+	^ (objectClass isNotNil and: [ objectClass isAnonymous ])
+		ifTrue: [ (baseHash bitXor: objectClass type hash) bitXor: objectClass numberOfElements hash ]
+		ifFalse: [ baseHash bitXor: objectClass hash ]
 ]
 
 { #category : 'emitting code' }

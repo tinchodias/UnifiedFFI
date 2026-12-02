@@ -31,7 +31,7 @@ FFIExternalReferenceType class >> objectClass: aClass [
 { #category : 'comparing' }
 FFIExternalReferenceType >> = anExternalReferenceType [
 
-	^ (anExternalReferenceType isKindOf: self species)
+	^ super = anExternalReferenceType
 		and: [ objectClass = anExternalReferenceType objectClass ]
 ]
 
@@ -129,7 +129,7 @@ FFIExternalReferenceType >> externalTypeSize [
 { #category : 'comparing' }
 FFIExternalReferenceType >> hash [
 
-	^ objectClass hash
+	^ super hash bitXor: objectClass hash
 ]
 
 { #category : 'accessing' }

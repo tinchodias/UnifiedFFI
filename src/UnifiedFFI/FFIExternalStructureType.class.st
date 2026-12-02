@@ -24,6 +24,13 @@ FFIExternalStructureType class >> objectClass: aClass [
 		yourself
 ]
 
+{ #category : 'comparing' }
+FFIExternalStructureType >> = anExternalStructureType [
+
+	^ super = anExternalStructureType
+		and: [ objectClass = anExternalStructureType objectClass ]
+]
+
 { #category : 'private' }
 FFIExternalStructureType >> basicHandle: aHandle at: index [
 
@@ -85,6 +92,12 @@ FFIExternalStructureType >> externalTypeSize [
 FFIExternalStructureType >> extractFromCallbackOn: aCallbackArgumentReader [
 
 	aCallbackArgumentReader extractStructType: self
+]
+
+{ #category : 'comparing' }
+FFIExternalStructureType >> hash [
+
+	^ super hash bitXor: objectClass hash
 ]
 
 { #category : 'initialization' }

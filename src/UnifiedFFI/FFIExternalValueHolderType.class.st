@@ -24,9 +24,22 @@ FFIExternalValueHolderType class >> objectClass: aClass representationType: anIn
 		representationType: anIntegerType
 ]
 
+{ #category : 'comparing' }
+FFIExternalValueHolderType >> = anExternalValueHolderType [
+
+	^ super = anExternalValueHolderType
+		and: [ representationType = anExternalValueHolderType representationType ]
+]
+
 { #category : 'accessing' }
 FFIExternalValueHolderType >> externalType [
 	^ self representationType externalType asPointerType
+]
+
+{ #category : 'comparing' }
+FFIExternalValueHolderType >> hash [
+
+	^ super hash bitXor: representationType hash
 ]
 
 { #category : 'accessing' }

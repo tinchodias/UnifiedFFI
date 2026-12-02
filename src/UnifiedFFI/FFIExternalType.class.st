@@ -106,6 +106,13 @@ FFIExternalType class >> sizeOf: aTypeName [
 	^ (self resolveType: aTypeName) typeSize
 ]
 
+{ #category : 'comparing' }
+FFIExternalType >> = anObject [
+
+	self == anObject ifTrue: [ ^ true ].
+	^ self species == anObject species and: [ pointerArity = anObject pointerArity ]
+]
+
 { #category : 'emitting code' }
 FFIExternalType >> basicEmitArgument: aBuilder context: aContext inCallout: aCallout [
 	self loader
@@ -222,6 +229,12 @@ FFIExternalType >> handle: aHandle at: index [
 FFIExternalType >> handle: aHandle at: index put: value [
 	self isPointer ifTrue: [ ^ aHandle pointerAt: index put: value ].
 	^ self basicHandle: aHandle at: index put: value
+]
+
+{ #category : 'comparing' }
+FFIExternalType >> hash [
+
+	^ self species hash bitXor: pointerArity hash
 ]
 
 { #category : 'initialization' }

@@ -28,6 +28,14 @@ FFIConst class >> value: anObject type: aType [
 		yourself
 ]
 
+{ #category : 'comparing' }
+FFIConst >> = anObject [
+
+	^ super = anObject
+		and: [ value = anObject value
+		and: [ type = anObject type ] ]
+]
+
 { #category : 'emitting code' }
 FFIConst >> emitArgument: aBuilder context: aContext [
 
@@ -66,6 +74,12 @@ FFIConst >> externalTypeAlignment [
 FFIConst >> externalTypeSize [
 
 	^ self externalType byteSize
+]
+
+{ #category : 'comparing' }
+FFIConst >> hash [
+
+	^ (super hash bitXor: value hash) bitXor: type hash
 ]
 
 { #category : 'accessing' }
